@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 export const shouldRenderVideo = () => {
   if (typeof window !== 'undefined') {
@@ -13,12 +13,7 @@ export const shouldRenderVideo = () => {
   return false;
 };
 
-export const useShouldLoadVideo = () => {
-  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+const subscribe = () => () => {};
 
-  useEffect(() => {
-    setShouldLoadVideo(shouldRenderVideo());
-  }, []);
-
-  return shouldLoadVideo;
-};
+export const useShouldLoadVideo = () =>
+  useSyncExternalStore(subscribe, shouldRenderVideo, () => false);

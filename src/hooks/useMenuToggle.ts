@@ -1,9 +1,9 @@
 import { useRouter } from 'next/router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 
 export const useMenuToggle = () => {
-  const [showMenu, setShowMenu] = useState(false);
   const router = useRouter();
+  const showMenu = router.query.menu === 'true';
 
   const toggleMenu = useCallback(() => {
     const queries = { ...router.query };
@@ -34,14 +34,6 @@ export const useMenuToggle = () => {
     },
     [toggleMenu, router]
   );
-
-  useEffect(() => {
-    if (router.query.menu === 'true') {
-      setShowMenu(true);
-    } else {
-      setShowMenu(false);
-    }
-  }, [router]);
 
   useEffect(() => {
     window.addEventListener('keyup', handleKeyboard);

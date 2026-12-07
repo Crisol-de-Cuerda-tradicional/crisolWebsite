@@ -7,7 +7,7 @@ type ButtonGoTopProps = {
 
 export const ButtonGoTop = ({ parentRef }: ButtonGoTopProps) => {
   const { showGoTop, goToTopAction } = useGoTopCustom(400, parentRef);
-  const [xPosition, setXPosition] = useState(parentRef.current?.clientWidth ?? 0);
+  const [xPosition, setXPosition] = useState(0);
 
   useEffect(() => {
     if (!parentRef.current) return;

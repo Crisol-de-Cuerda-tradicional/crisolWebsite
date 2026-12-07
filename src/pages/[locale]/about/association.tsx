@@ -1,12 +1,9 @@
 import { GetStaticProps } from "next";
-import Image from "next/image";
 import { JSX } from "react";
 
 import { ContentLayout, Hero, RenderMarkdown, SEO } from "@components";
 import { getContent, IContent } from "@utils/getContent";
 import { getLocale, getStaticPaths } from "@utils/getStatic";
-import { baseUrl } from "@utils/baseUrl";
-import { parseTemplate } from "@utils/parseTemplate";
 
 interface IAssociationProps {
   associationPage: IContent<{
