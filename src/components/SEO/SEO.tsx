@@ -3,7 +3,6 @@ import { useLocale } from '@hooks';
 import { baseUrl } from '@utils/baseUrl';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
 
 interface SEOProps {
   title?: string;
@@ -37,45 +36,30 @@ export const SEO = ({
 }: SEOProps) => {
   const router = useRouter();
   const locale = useLocale();
-
-  // Server-safe values for initial render to prevent hydration mismatch
-  const [ogLocale, setOgLocale] = useState('es_ES');
-  const [altLinks, setAltLinks] = useState<React.ReactNode[]>([]);
+  const ogLocale = locale === 'es' ? 'es_ES' : 'en_US';
+  const alternatePath = router.pathname.replace('[locale]', '');
+  const altLinks =
+    locale === 'es' ? (
+      <link
+        key="alt-en"
+        rel="alternate"
+        href={`https://crisoldecuerda.com/en${alternatePath}`}
+        hrefLang="en"
+      />
+    ) : locale === 'en' ? (
+      <link
+        key="alt-es"
+        rel="alternate"
+        href={`https://crisoldecuerda.com/es${alternatePath}`}
+        hrefLang="es"
+      />
+    ) : null;
 
   // Format page title
   const formattedTitle = `${title} | Crisol de Cuerda`;
 
   // Generate canonical URL
   const canonicalUrl = `https://crisoldecuerda.com${router.asPath.split('?')[0]}`;
-
-  // Handle locale-specific elements after initial render to avoid hydration mismatch
-  useEffect(() => {
-    // Set OpenGraph locale
-    setOgLocale(locale === 'es' ? 'es_ES' : 'en_US');
-
-    // Set alternate language links
-    const links = [];
-    if (locale === 'es') {
-      links.push(
-        <link
-          key="alt-en"
-          rel="alternate"
-          href={`https://crisoldecuerda.com/en${router.pathname.replace('[locale]', '')}`}
-          hrefLang="en"
-        />
-      );
-    } else if (locale === 'en') {
-      links.push(
-        <link
-          key="alt-es"
-          rel="alternate"
-          href={`https://crisoldecuerda.com/es${router.pathname.replace('[locale]', '')}`}
-          hrefLang="es"
-        />
-      );
-    }
-    setAltLinks(links);
-  }, [locale, router.pathname]);
 
   return (
     <Head>
@@ -102,7 +86,7 @@ export const SEO = ({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={baseUrl(image)} />
 
-      {/* Alternate language versions - rendered client-side to avoid hydration mismatch */}
+      {/* Alternate language versions */}
       {altLinks}
       <link rel="alternate" href={canonicalUrl} hrefLang="x-default" />
 

@@ -14,16 +14,18 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "baseUrl": ".",
+    "types": ["node"],
     "paths": {
-      "@components": ["src/components"],
-      "@config/config.yml": ["src/utils/config.ts"],
-      "@config/crisolBookIndex.yml": ["src/utils/crisolBookIndex.ts"],
-      "@config/*": ["src/config/*"],
-      "@hooks": ["src/hooks"],
-      "@utils/*": ["src/utils/*"],
-      "@styles/*": ["src/styles/*"],
-      "@crisolTypes/*": ["src/types/*"]
+      "@components": ["./src/components"],
+      "@config/config.yml": ["./src/utils/config.ts"],
+      "@config/crisolBookIndex.yml": ["./src/utils/crisolBookIndex.ts"],
+      "@config/*": ["./src/config/*"],
+      "@hooks": ["./src/hooks"],
+      "@utils/*": ["./src/utils/*"],
+      "@styles/*": ["./src/styles/*"],
+      "@crisolTypes/*": ["./src/types/*"],
+      "next-i18next.config": ["./next-i18next.config.ts"],
+      "src/*": ["./src/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "./types/*.d.ts"],

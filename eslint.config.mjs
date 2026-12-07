@@ -1,14 +1,20 @@
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
-import { FlatCompat } from '@eslint/eslintrc';
+import { registerHooks } from 'node:module';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
+// typescript-eslint and its helpers still import the TypeScript 6 compiler API.
+// This hook runs only when ESLint loads this config. `tsc` and `next build`
+// keep using TypeScript 7.
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier === 'typescript' || specifier.startsWith('typescript/')) {
+      return nextResolve(specifier.replace(/^typescript(?=\/|$)/, '@typescript/typescript6'), context);
+    }
+    return nextResolve(specifier, context);
+  },
 });
 
-const eslintConfig = [...compat.extends('next/core-web-vitals', 'next/typescript')];
+const { default: nextCoreWebVitals } = await import('eslint-config-next/core-web-vitals');
+const { default: nextTypescript } = await import('eslint-config-next/typescript');
+
+const eslintConfig = [...nextCoreWebVitals, ...nextTypescript];
 
 export default eslintConfig;

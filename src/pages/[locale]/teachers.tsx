@@ -1,7 +1,7 @@
 import { GetStaticProps } from 'next';
 import { NextParsedUrlQuery } from 'next/dist/server/request-meta';
 import { useRouter } from 'next/router';
-import { JSX, useEffect, useState } from 'react';
+import { JSX } from 'react';
 
 import teachersConfig from '@config/teachers.yml';
 import translations from '@config/translations.yml';
@@ -22,7 +22,10 @@ interface ITeachersProps {
 const Teachers = ({ teachers, teachersPage, years }: ITeachersProps): JSX.Element => {
   const router = useRouter();
   const locale = useLocale();
-  const [filteredTeachers, setFilteredTeachers] = useState(teachers);
+  const yearQuery = Array.isArray(router.query.year) ? router.query.year[0] : router.query.year;
+  const filteredTeachers = yearQuery
+    ? teachers.filter(teacher => teacher.years.includes(Number(yearQuery)))
+    : teachers;
 
   // Generate keywords from teacher instruments
   const teacherKeywords = Array.from(
@@ -32,17 +35,6 @@ const Teachers = ({ teachers, teachersPage, years }: ITeachersProps): JSX.Elemen
       )
     )
   );
-
-  useEffect(() => {
-    if (!router.query.year) {
-      setFilteredTeachers(() => teachers);
-    } else {
-      const filtered = teachers.filter(teacher =>
-        teacher.years.includes(Number(router.query.year))
-      );
-      setFilteredTeachers(() => filtered);
-    }
-  }, [router, teachers]);
 
   const handleQueryParam = (year: number | 'all'): NextParsedUrlQuery => {
     const queries = { ...router.query };
