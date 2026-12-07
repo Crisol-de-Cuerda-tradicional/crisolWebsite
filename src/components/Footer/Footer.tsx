@@ -282,13 +282,15 @@ export const Footer = () => {
           text-transform: uppercase;
           color: var(--color-neutral-900);
           text-decoration: none;
-          transition: background-color 0.2s ease;
+          transition:
+            background-color 0.2s ease,
+            color 0.2s ease;
         }
 
         .footer :global(a.footer__updates-link:hover),
         .footer :global(a.footer__updates-link:active) {
-          background-color: var(--color-secondary-dark);
-          color: var(--color-neutral-900);
+          background-color: color-mix(in srgb, var(--color-secondary-dark) 78%, black);
+          color: var(--color-white);
         }
 
         .footer__nav {
@@ -334,6 +336,8 @@ export const Footer = () => {
         .footer__nav-list :global(a:hover),
         .footer__nav-list :global(a:active) {
           color: var(--color-primary);
+          text-decoration: underline;
+          text-underline-offset: 3px;
         }
 
         .footer__divider {
