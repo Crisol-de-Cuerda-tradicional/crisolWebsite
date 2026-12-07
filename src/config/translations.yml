@@ -26,8 +26,11 @@ footer_spirit:
   en: Crisol Spirit
   es: Espíritu Crisol
 footer_newsletter_heading:
-  en: Want to stay up to date with all our news?
-  es: ¿Quieres estar al día de todas nuestras noticias?
+  en: Want to stay up to date?
+  es: ¿Quieres estar al día?
+footer_newsletter_subtitle:
+  en: Join our community
+  es: Únete a nuestra comunidad
 collaborators:
   en: "With the support of:"
   es: "Con la colaboración de:"

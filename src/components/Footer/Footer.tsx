@@ -32,7 +32,7 @@ export const Footer = () => {
 
   return (
     <footer className="footer">
-      <div className="footer__main footer__content">
+      <div className="footer__main footer__inset">
         <section className="footer__brand">
           <Link href="/" className="footer__brand-link">
             <Image
@@ -43,16 +43,28 @@ export const Footer = () => {
               className="footer__logo"
             />
           </Link>
-          <p className="footer__label">{translations.footer_contact[locale]}</p>
-          <a className="footer__email" href={`mailto:${config.contact.email}`}>
-            {config.contact.email}
-          </a>
+          <div className="footer__network-links">
+            {socialLinks.map(({ href, icon, label }) => (
+              <Link
+                key={label}
+                href={href}
+                target="_blank"
+                aria-label={label}
+                className="footer__network-link"
+              >
+                <FontAwesomeIcon icon={icon} />
+              </Link>
+            ))}
+          </div>
         </section>
 
         <section className="footer__updates">
           <h2 className="footer__updates-heading">
             {translations.footer_newsletter_heading[locale]}
           </h2>
+          <p className="footer__updates-subtitle">
+            {translations.footer_newsletter_subtitle[locale]}
+          </p>
           <Link
             href={config.newsletterLink}
             target="_blank"
@@ -65,7 +77,7 @@ export const Footer = () => {
 
         <nav className="footer__nav" aria-label="Footer navigation">
           <div className="footer__nav-group">
-            <p className="footer__label">
+            <p className="footer__nav-label">
               {translations.footer_links_heading[locale]}
             </p>
             <ul className="footer__nav-list">
@@ -86,7 +98,7 @@ export const Footer = () => {
           </div>
 
           <div className="footer__nav-group">
-            <p className="footer__label">
+            <p className="footer__nav-label">
               {translations.footer_help_heading[locale]}
             </p>
             <ul className="footer__nav-list">
@@ -110,127 +122,91 @@ export const Footer = () => {
 
       {collaborators.length > 0 && (
         <>
-          <div className="footer__content">
+          <div className="footer__inset">
             <hr className="footer__divider" />
           </div>
-          <section className="footer__collaborators footer__content">
-            <p className="footer__label footer__collaborators-title">
-              {translations.collaborators[locale]}
-            </p>
-            <div className="footer__collaborators-logos">
-              {collaborators.map((collaborator) => {
-                const logo = (
-                  <Image
-                    src={baseUrl(
-                      `/images/collaborators/${collaborator.id}.webp`,
-                    )}
-                    width={280}
-                    height={76}
-                    alt={collaborator.name}
-                    className="footer__collaborator-logo"
-                    style={{
-                      width: "auto",
-                      height: "56px",
-                      maxWidth: "280px",
-                      objectFit: "contain",
-                    }}
-                  />
-                );
+          <p className="footer__collaborators-title footer__inset">
+            {translations.collaborators[locale]}
+          </p>
+          <div className="footer__collaborators-logos">
+            {collaborators.map((collaborator) => {
+              const logo = (
+                <img
+                  src={baseUrl(`/images/collaborators/${collaborator.id}.webp`)}
+                  alt={collaborator.name}
+                  className="footer__collaborator-logo"
+                />
+              );
 
-                if (!collaborator.url) {
-                  return (
-                    <span
-                      key={collaborator.id}
-                      className="footer__collaborator-item"
+              return (
+                <span
+                  key={collaborator.id}
+                  data-collaborator={collaborator.id}
+                  className="footer__collaborator-item"
+                >
+                  {collaborator.url ? (
+                    <Link
+                      href={collaborator.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={collaborator.name}
                     >
                       {logo}
-                    </span>
-                  );
-                }
-
-                return (
-                  <Link
-                    key={collaborator.id}
-                    href={collaborator.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={collaborator.name}
-                    className="footer__collaborator-item"
-                  >
-                    {logo}
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
+                    </Link>
+                  ) : (
+                    logo
+                  )}
+                </span>
+              );
+            })}
+          </div>
         </>
       )}
 
-      <div className="footer__content">
-        <hr className="footer__divider" />
-      </div>
-      <div className="footer__networks footer__content">
-        <div className="footer__network-links">
-          {socialLinks.map(({ href, icon, label }) => (
-            <Link
-              key={label}
-              href={href}
-              target="_blank"
-              aria-label={label}
-              className="footer__network-link"
-            >
-              <FontAwesomeIcon size="xl" icon={icon} />
-            </Link>
-          ))}
-        </div>
-      </div>
-
       <style jsx>{`
         .footer {
+          --footer-max-width: 1440px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 28px;
           width: 100%;
+          padding-top: 61px;
+          padding-bottom: 40px;
           background-color: var(--color-primary-light);
           color: var(--color-neutral-900);
-          --footer-content-max-width: 1300px;
         }
 
-        .footer__content {
+        .footer__inset {
           width: 100%;
-          max-width: var(--footer-content-max-width);
-          margin-inline: auto;
-          padding-inline: 1.5rem;
+          max-width: var(--footer-max-width);
+          padding-inline: 20px;
         }
 
         .footer :global(a) {
           text-decoration: none;
         }
 
-        .footer__nav-list :global(a) {
-          color: var(--color-neutral-900);
-          font-weight: inherit;
-        }
-
-        .footer__nav-list :global(a:hover),
-        .footer__nav-list :global(a:active) {
-          color: var(--color-primary);
-        }
-
         .footer__main {
           display: flex;
           flex-direction: column;
-          gap: 3.5rem;
-          padding-block: 2.5rem;
+          align-items: center;
+          gap: 56px;
+          padding-bottom: 24px;
         }
 
         .footer__brand {
           display: flex;
           flex-direction: column;
-          gap: 0.75rem;
+          align-items: center;
+          gap: 32px;
+          width: 100%;
         }
 
         .footer :global(a.footer__brand-link) {
           display: block;
-          max-width: 15.5rem;
           width: 100%;
+          max-width: 15.5rem;
           text-decoration: none;
         }
 
@@ -239,149 +215,21 @@ export const Footer = () => {
           height: auto !important;
         }
 
-        .footer__label {
-          margin: 0;
-          font-family: var(--font-heading);
-          font-weight: 700;
-          font-size: var(--size-md);
-          color: var(--color-neutral-700);
-        }
-
-        .footer :global(a.footer__email) {
-          font-size: var(--size-md);
-          font-weight: 400;
-          color: var(--color-primary);
-          text-decoration: none;
-        }
-
-        .footer :global(a.footer__email:hover),
-        .footer :global(a.footer__email:active) {
-          color: var(--color-primary-dark);
-        }
-
-        .footer__updates {
-          display: flex;
-          flex-direction: column;
-          gap: 1.25rem;
-        }
-
-        .footer__updates-heading {
-          margin: 0;
-          font-weight: 700;
-          font-size: var(--size-lg);
-          line-height: 1.4;
-          color: var(--color-neutral-900);
-          text-wrap: balance;
-        }
-
-        .footer :global(a.footer__updates-link) {
-          display: block;
-          width: 100%;
-          max-width: 22rem;
-          padding: 0.875rem 1.5rem;
-          border-radius: var(--border-radius-large);
-          background-color: var(--color-primary);
-          font-family: var(--font-heading);
-          font-weight: 700;
-          font-size: var(--size-md);
-          text-align: center;
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
-          color: var(--color-neutral-900);
-          text-decoration: none;
-          transition: background-color 0.2s ease;
-        }
-
-        .footer :global(a.footer__updates-link:hover),
-        .footer :global(a.footer__updates-link:active) {
-          background-color: var(--color-primary-dark);
-          color: var(--color-neutral-900);
-        }
-
-        .footer__nav {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 2rem;
-        }
-
-        .footer__nav-group {
-          display: flex;
-          flex-direction: column;
-          gap: 0.75rem;
-        }
-
-        .footer__nav-list {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
-        }
-
-        .footer__nav-list :global(a) {
-          font-size: var(--size-md);
-          color: var(--color-neutral-900);
-        }
-
-        .footer__divider {
-          border: 0;
-          border-top: 1px solid var(--color-neutral-500);
-          width: 75%;
-          margin: 0 auto;
-        }
-
-        .footer__collaborators {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 1rem;
-          padding-block: 2rem;
-        }
-
-        .footer__collaborators-title {
-          text-align: center;
-        }
-
-        .footer__collaborators-logos {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          align-items: center;
-          gap: 1.5rem;
-          width: 100%;
-        }
-
-        .footer__collaborator-item {
-          display: flex;
-          flex: 0 0 auto;
-          align-items: center;
-          justify-content: center;
-          height: 56px;
-        }
-
-        .footer__collaborator-item :global(img) {
-          display: block;
-          width: auto !important;
-          height: 56px !important;
-          max-width: 280px;
-          object-fit: contain;
-          object-position: center;
-        }
-
-        .footer__networks {
-          padding-block: 4rem 4.5rem;
-        }
-
         .footer__network-links {
           display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
           align-items: center;
-          gap: 1rem;
+          justify-content: center;
+          gap: 0;
         }
 
         .footer :global(a.footer__network-link) {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 36px;
+          height: 36px;
+          font-size: 32px;
+          line-height: 1;
           color: var(--color-neutral-900);
         }
 
@@ -390,53 +238,216 @@ export const Footer = () => {
           color: var(--color-primary);
         }
 
-        @media (min-width: 768px) {
-          .footer__content {
-            padding-inline: 2rem;
-          }
+        .footer__updates {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+          width: 100%;
+          max-width: 368px;
+          padding-top: 8px;
+          text-align: center;
+        }
 
-          .footer__main {
-            padding-block: 3rem;
-            gap: 4rem;
-          }
+        .footer__updates-heading {
+          margin: 0;
+          font-family: var(--font-heading);
+          font-weight: 600;
+          font-size: 20px;
+          line-height: normal;
+          color: #1e1e1e;
+        }
 
-          .footer__updates-heading {
-            font-size: var(--size-xlg);
-          }
+        .footer__updates-subtitle {
+          margin: 0;
+          font-family: var(--font-body);
+          font-weight: 300;
+          font-size: 14px;
+          line-height: normal;
+          color: #1e1e1e;
+        }
 
-          .footer__networks {
-            padding-block: 3.5rem 4rem;
-          }
+        .footer :global(a.footer__updates-link) {
+          display: inline-block;
+          width: auto;
+          padding: 10px 12px;
+          border-radius: 6px;
+          background-color: var(--color-secondary);
+          font-family: var(--font-heading);
+          font-weight: 700;
+          font-size: 14px;
+          line-height: 20px;
+          letter-spacing: 0.25px;
+          text-align: center;
+          text-transform: uppercase;
+          color: var(--color-neutral-900);
+          text-decoration: none;
+          transition: background-color 0.2s ease;
+        }
+
+        .footer :global(a.footer__updates-link:hover),
+        .footer :global(a.footer__updates-link:active) {
+          background-color: var(--color-secondary-dark);
+          color: var(--color-neutral-900);
+        }
+
+        .footer__nav {
+          display: flex;
+          justify-content: center;
+          gap: 60px;
+          width: 100%;
+          padding-inline: 48px;
+        }
+
+        .footer__nav-group {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .footer__nav-label {
+          margin: 0;
+          font-family: var(--font-body);
+          font-weight: 700;
+          font-size: 12px;
+          line-height: normal;
+          color: #9f9f9f;
+        }
+
+        .footer__nav-list {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .footer__nav-list :global(a) {
+          font-family: var(--font-body);
+          font-weight: 400;
+          font-size: 12px;
+          line-height: normal;
+          color: #000;
+        }
+
+        .footer__nav-list :global(a:hover),
+        .footer__nav-list :global(a:active) {
+          color: var(--color-primary);
+        }
+
+        .footer__divider {
+          border: 0;
+          border-top: 1px solid #cac4d0;
+          width: 100%;
+          margin: 0;
+        }
+
+        .footer__collaborators-title {
+          margin: 0;
+          font-family: var(--font-body);
+          font-weight: 500;
+          font-size: 14px;
+          line-height: 16px;
+          letter-spacing: 0.4px;
+          text-align: center;
+          text-transform: uppercase;
+          color: #7a7675;
+        }
+
+        .footer__collaborators-logos {
+          display: grid;
+          grid-template-columns: max-content max-content;
+          justify-content: center;
+          justify-items: start;
+          align-items: center;
+          column-gap: 32px;
+          row-gap: 28px;
+          width: 100%;
+        }
+
+        .footer__collaborator-item {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          height: 40px;
+          width: max-content;
+        }
+
+        .footer__collaborator-item :global(a) {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          height: 100%;
+          width: auto;
+        }
+
+        .footer__collaborator-logo {
+          display: block;
+          width: auto;
+          height: 100%;
+          max-width: 100%;
+          object-fit: contain;
+          object-position: left center;
         }
 
         @media (min-width: 1024px) {
-          .footer__content {
-            padding-inline: 2.5rem;
+          .footer__inset {
+            padding-inline: 80px;
           }
 
           .footer__main {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: 1fr auto 1fr;
             align-items: start;
-            gap: 3.5rem;
-            padding-block: 3.5rem;
+            gap: 32px;
+          }
+
+          .footer__brand {
+            align-items: flex-start;
+            justify-self: start;
+            gap: 36px;
+            width: auto;
+          }
+
+          .footer__network-links {
+            justify-content: flex-start;
+          }
+
+          .footer__updates {
+            justify-self: center;
           }
 
           .footer__nav {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-          }
-        }
-
-        @media (min-width: 1440px) {
-          .footer__content {
-            padding-inline: 3rem;
+            justify-self: end;
+            justify-content: space-between;
+            gap: 24px;
+            width: 296px;
+            max-width: 100%;
+            padding-inline: 0;
           }
 
-          .footer__main {
-            gap: 5rem;
-            padding-block: 4rem;
+          .footer__divider {
+            width: min(1032px, 100%);
+            margin-inline: auto;
+          }
+
+          .footer__collaborators-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            column-gap: 32px;
+            row-gap: 24px;
+            width: 100%;
+            max-width: var(--footer-max-width);
+            padding-inline: 24px;
+          }
+
+          .footer__collaborator-item {
+            flex: 0 0 auto;
+            height: 56px;
+            max-width: 100%;
           }
         }
       `}</style>

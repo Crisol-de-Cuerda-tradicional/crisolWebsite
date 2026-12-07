@@ -3,7 +3,7 @@ import { Inter, Kalam, Montserrat } from 'next/font/google';
 export const montserrat = Montserrat({
   subsets: ['latin'],
   variable: '--font-montserrat',
-  weight: ['300', '400', '700'],
+  weight: ['300', '400', '600', '700'],
   display: 'swap',
   preload: true,
   style: ['normal'],
@@ -13,7 +13,7 @@ export const montserrat = Montserrat({
 export const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
-  weight: ['400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
   preload: true,
   style: ['normal'],
